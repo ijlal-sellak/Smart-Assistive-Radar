@@ -12,6 +12,8 @@ void setup() {
   initSensors();
   initAlerts();
   initNetwork();
+
+  Serial.println("Systeme Smart Assistive Radar demarre");
 }
 
 void loop() {
@@ -52,10 +54,32 @@ void loop() {
 
     Serial.println(msg);
 
-    // Publier les données MQTT
+    // Diagnostic WiFi
+    Serial.print("WiFi status : ");
+    Serial.println(WiFi.status());
+
+    // Diagnostic MQTT
+    Serial.print("MQTT state : ");
+    Serial.println(mqtt.state());
+
+    // Publier les donnees MQTT
     if (mqtt.connected()) {
-      mqtt.publish(TOPIC, msg);
+
+      bool sent = mqtt.publish(TOPIC, msg);
+
+      if (sent) {
+        Serial.println("MQTT : message envoye");
+        Serial.print("Topic : ");
+        Serial.println(TOPIC);
+      } else {
+        Serial.println("MQTT : echec publication");
+      }
+
+    } else {
+      Serial.println("MQTT : non connecte");
     }
+
+    Serial.println("---------------------------");
   }
 
   // Actualiser les alertes sonores
