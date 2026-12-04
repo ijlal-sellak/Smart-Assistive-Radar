@@ -1,22 +1,305 @@
 # Smart Assistive Radar
-Prototype IoT à trois capteurs ultrasoniques et alertes directionnelles.
 
-## Démarrage local (Windows)
-Extraire le ZIP, ouvrir le dossier dans VS Code, puis dans le terminal :
+### IoT · Embedded Systems · Real-Time Monitoring · 3D Spatial Audio
 
-```powershell
+## 1. Présentation du projet
+
+**Smart Assistive Radar** est un prototype de système intelligent d'assistance à la mobilité, conçu pour détecter les obstacles environnants et informer l'utilisateur de leur proximité et de leur direction à travers des alertes sonores adaptatives.
+
+Le système repose sur un ESP32 associé à trois capteurs ultrasoniques, une communication IoT via MQTT et une interface web permettant la visualisation des obstacles en temps réel.
+
+Le projet est réalisable sans matériel physique grâce à l'environnement de simulation Wokwi.
+
+## 2. Objectifs
+
+- Détecter les obstacles dans trois directions : gauche, centre et droite.
+- Mesurer les distances en temps réel.
+- Identifier les situations présentant un danger.
+- Générer des alertes sonores adaptées à la proximité des obstacles.
+- Transmettre les données via le protocole MQTT.
+- Visualiser les obstacles sur un radar interactif.
+- Exploiter la spatialisation sonore 3D pour faciliter l'identification de la direction des obstacles.
+
+## 3. Architecture du système
+
+```mermaid
+flowchart TD
+    A[Capteur gauche] --> D[ESP32]
+    B[Capteur centre] --> D
+    C[Capteur droite] --> D
+    D --> E[Algorithme de détection]
+    E --> F[Buzzer gauche]
+    E --> G[Buzzer droite]
+    E --> H[Broker MQTT HiveMQ]
+    H --> I[Dashboard Web]
+    I --> J[Radar dynamique]
+    I --> K[Historique des distances]
+    I --> L[Audio spatial 3D]
+```
+
+L'architecture est organisée autour de quatre couches :
+
+- **Perception :** acquisition des distances à travers les capteurs ultrasoniques.
+- **Traitement embarqué :** analyse des distances et génération des alertes.
+- **Communication IoT :** transmission des données via WiFi et MQTT.
+- **Visualisation :** dashboard web et spatialisation sonore.
+
+## 4. Technologies utilisées
+
+| Composant | Technologie |
+|---|---|
+| Microcontrôleur | ESP32 |
+| Capteurs | HC-SR04 |
+| Actionneurs | Deux buzzers |
+| Simulation | Wokwi |
+| Firmware | C++ / Arduino |
+| Communication | MQTT / WiFi |
+| Bibliothèque MQTT embarquée | PubSubClient |
+| Broker MQTT | HiveMQ |
+| Frontend | HTML, CSS, JavaScript |
+| Visualisation | Canvas API |
+| Communication web | MQTT.js / WebSocket |
+| Audio 3D | Web Audio API / HRTF |
+| Versionnement | Git / GitHub |
+
+## 5. Fonctionnalités principales
+
+### Détection multidirectionnelle
+
+Trois capteurs ultrasoniques permettent de mesurer la distance des obstacles situés à gauche, au centre et à droite de l'utilisateur.
+
+### Classification des risques
+
+| Distance | Niveau de risque | Couleur |
+|---|---|---|
+| > 200 cm | Zone libre | Vert |
+| 100 – 200 cm | Attention | Jaune |
+| 50 – 100 cm (exclu) | Avertissement | Orange |
+| < 50 cm | Danger | Rouge |
+
+### Alertes sonores adaptatives
+
+Les deux buzzers permettent de signaler la direction des obstacles. La cadence des alertes augmente lorsque la distance diminue.
+
+### Dashboard interactif
+
+L'interface web propose :
+
+- Un radar dynamique.
+- L'affichage des distances.
+- La visualisation des niveaux de danger.
+- Un historique des mesures.
+- Un mode de simulation locale.
+- Une connexion MQTT.
+- Un système d'alertes sonores spatialisées.
+
+### Audio spatial 3D
+
+La Web Audio API permet de simuler la provenance spatiale des alertes sonores selon la position des obstacles.
+
+L'utilisation d'un casque audio est recommandée pour la démonstration.
+
+## 6. Structure du repository
+
+```text
+Smart-Assistive-Radar/
+│
+├── firmware/
+│   ├── sketch.ino
+│   ├── diagram.json
+│   ├── libraries.txt
+│   ├── sensors.h
+│   ├── detection.h
+│   ├── alerts.h
+│   └── mqtt_client.h
+│
+├── dashboard/
+│   ├── index.html
+│   ├── style.css
+│   ├── dashboard.js
+│   ├── mqtt.js
+│   └── audio.js
+│
+├── docs/
+│   └── architecture.md
+│
+├── tests/
+│   └── test_scenarios.md
+│
+└── README.md
+```
+
+## 7. Installation et exécution
+
+### Prérequis
+
+- Git
+- Python 3
+- Visual Studio Code
+- Navigateur web moderne
+- Compte Wokwi
+
+### Cloner le repository
+
+```bash
+git clone https://github.com/ijlal-sellak/Smart-Assistive-Radar.git
+cd Smart-Assistive-Radar
+```
+
+### Lancer le dashboard en local
+
+```bash
 python -m http.server 8000 --directory dashboard
 ```
-Ouvrir http://localhost:8000. Le mode local fonctionne sans Internet. Modifier les trois curseurs et activer le son (casque recommandé). Ctrl+C arrête le serveur.
 
-## Wokwi
-Créer un projet ESP32 Arduino sur https://wokwi.com, copier les fichiers du dossier firmware (sketch.ino, diagram.json, libraries.txt et les quatre fichiers .h). Ajouter PubSubClient si nécessaire. Modifier TOPIC dans mqtt_client.h avec un identifiant unique et saisir le même topic dans le dashboard. Lancer la simulation puis cliquer sur Connexion MQTT. Modifier les distances en cliquant sur les capteurs. Le moniteur série affiche le JSON. Internet est nécessaire pour MQTT et le chargement de mqtt.js. Broker public non authentifié : aucune donnée sensible.
+Accéder à l'interface :
 
-## Répartition
-M1 : diagram.json, sensors.h. M2 : detection.h, alerts.h. M3 : mqtt_client.h, dashboard/mqtt.js. M4 : index.html, style.css, dashboard.js. M5 : audio.js, intégration, tests et déploiement. sketch.ino est le point d'intégration partagé.
+```text
+http://localhost:8000
+```
 
-## Déploiement
-Publier le contenu du dossier dashboard sur un hébergement statique HTTPS (par exemple GitHub Pages via une branche dédiée). Aucun backend nécessaire. Historique en mémoire uniquement.
+Le mode de simulation locale permet de tester l'interface indépendamment de Wokwi.
 
-## Limites
-Les ultrasons ne sont pas un radar réel. Seuils expérimentaux, pas de certification. Une mesure -1 indique une absence d'écho, pas une zone libre. Les buzzers simulent la direction; le navigateur utilise HRTF. Sur matériel physique, prévoir adaptation de niveau 5 V vers 3,3 V pour ECHO. Les reconnexions MQTT peuvent bloquer brièvement le firmware. Le circuit et le firmware doivent être validés dans Wokwi; le broker et le son navigateur doivent être testés en conditions réelles.
+### Lancer la simulation Wokwi
+
+1. Accéder à https://wokwi.com.
+2. Créer un projet ESP32.
+3. Importer les fichiers du dossier `firmware`.
+4. Installer la bibliothèque `PubSubClient`.
+5. Démarrer la simulation.
+6. Modifier les distances des capteurs.
+7. Observer les résultats dans le moniteur série.
+
+### Configuration MQTT
+
+```text
+Broker : broker.hivemq.com
+Port MQTT : 1883
+Topic : assistive-radar/demo-change-me/telemetry
+```
+
+Il est recommandé de remplacer le topic de démonstration par un identifiant unique, identique dans le firmware et le dashboard.
+
+Pour connecter le dashboard :
+
+1. Démarrer la simulation Wokwi.
+2. Lancer le dashboard local.
+3. Renseigner le topic MQTT.
+4. Cliquer sur « Connexion MQTT ».
+5. Modifier les distances dans Wokwi et vérifier leur réception.
+
+## 8. Format des données
+
+Les mesures sont générées au format JSON.
+
+```json
+{
+  "g": 25.2,
+  "c": 151.3,
+  "d": 355.0,
+  "alerte": "gauche",
+  "niveau": "danger"
+}
+```
+
+| Champ | Description |
+|---|---|
+| `g` | Distance à gauche en cm |
+| `c` | Distance au centre en cm |
+| `d` | Distance à droite en cm |
+| `alerte` | Direction de l'obstacle prioritaire |
+| `niveau` | Niveau de danger détecté |
+
+## 9. Répartition du travail
+
+| Membre | Responsabilité | Module |
+|---|---|---|
+| Membre 1 | Système embarqué et capteurs | Firmware / Wokwi |
+| Membre 2 | Détection et alertes sonores | Detection / Alerts |
+| Membre 3 | Communication IoT et Cloud | MQTT / WiFi |
+| Membre 4 | Interface et visualisation | Dashboard |
+| Membre 5 | Audio 3D, intégration et déploiement | Spatial Audio |
+
+## 10. Organisation Git
+
+| Branche | Responsabilité |
+|---|---|
+| `main` | Version principale |
+| `feature/embedded-sensors` | Capteurs et simulation |
+| `feature/obstacle-detection` | Détection et alertes |
+| `feature/mqtt-cloud` | Communication IoT |
+| `feature/dashboard` | Interface web |
+| `feature/spatial-audio` | Audio 3D |
+
+Chaque membre développe son module sur une branche dédiée avant son intégration dans la branche principale via une Pull Request.
+
+## 11. Planning
+
+| Phase | Jour 1 | Jour 2 |
+|---|---|---|
+| Système embarqué | Développement | Validation |
+| Détection et alertes | Implémentation | Tests |
+| Communication MQTT | Configuration | Intégration |
+| Dashboard | Développement | Connexion et validation |
+| Audio 3D | Implémentation | Intégration |
+| Documentation | Architecture | Finalisation |
+
+## 12. État d'avancement
+
+- [x] Architecture du projet
+- [x] Développement du firmware
+- [x] Création du circuit Wokwi
+- [x] Compilation du programme ESP32
+- [x] Acquisition des distances
+- [x] Détection et classification des obstacles
+- [x] Génération des messages JSON
+- [x] Développement du dashboard
+- [x] Exécution du dashboard en local
+- [x] Connexion du dashboard au broker MQTT
+- [ ] Validation de la transmission Wokwi vers le dashboard
+- [ ] Validation complète des buzzers
+- [ ] Validation de la spatialisation sonore 3D
+- [ ] Tests d'intégration complets
+- [ ] Déploiement du dashboard
+- [ ] Finalisation du rapport technique
+
+**Statut global : prototype fonctionnel — intégration et validation en cours.**
+
+## 13. Résultats expérimentaux
+
+Un premier test réalisé dans Wokwi a permis d'obtenir les mesures suivantes :
+
+| Capteur | Distance | Niveau |
+|---|---|---|
+| Gauche | 25.2 cm | Danger |
+| Centre | 151.3 cm | Attention |
+| Droite | 355.0 cm | Zone libre |
+
+L'algorithme identifie correctement l'obstacle situé à gauche comme obstacle prioritaire.
+
+## 14. Limites et perspectives
+
+Le projet constitue une preuve de concept académique.
+
+Les capteurs ultrasoniques représentent les fonctionnalités de détection d'un radar, sans constituer un véritable radar physique. Les buzzers simulent les alertes directionnelles, tandis que la spatialisation sonore est réalisée dans le navigateur.
+
+Les perspectives d'amélioration comprennent :
+
+- Intégration d'un véritable radar mmWave.
+- Déploiement sur un ESP32 physique.
+- Ajout d'un système de stockage des données.
+- Sécurisation des communications MQTT.
+- Fusion de plusieurs sources de données.
+- Intégration d'algorithmes d'intelligence artificielle.
+- Développement d'un dispositif portable.
+
+Le prototype n'est pas un dispositif d'assistance certifié et ne doit pas être utilisé comme unique moyen de détection des dangers en situation réelle.
+
+## 15. Contexte académique
+
+Projet réalisé dans le cadre d'un travail collaboratif portant sur l'Internet des objets, les systèmes embarqués et les technologies intelligentes d'assistance.
+
+
+---
+
+**Smart Assistive Radar — Intelligent obstacle detection for safer mobility.**
