@@ -8,7 +8,7 @@
 
 Le système repose sur un ESP32 associé à trois capteurs ultrasoniques, une communication IoT via MQTT et une interface web permettant la visualisation des obstacles en temps réel.
 
-Le projet est réalisable sans matériel physique grâce à l'environnement de simulation Wokwi.
+Le projet est réalisable sans matériel physique grâce à l'environnement de simulation Wokwi : https://wokwi.com/projects/482486833801736193
 
 ## 2. Objectifs
 
