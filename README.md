@@ -5,7 +5,7 @@
 # 📡 Smart Assistive Radar
 
 ### IoT · Embedded Systems · Real-Time Monitoring · 3D Spatial Audio
-<img width="1000" height="560" alt="image" src="https://github.com/user-attachments/assets/6680ed26-3de3-4292-942f-9280f07e6627" />
+<img width="900" height="440" alt="image" src="https://github.com/user-attachments/assets/7e3bdaa3-9e99-43b9-ac4f-fce2b0361b84" />
 
 
 ![ESP32](https://img.shields.io/badge/ESP32-Embedded-00979D?style=for-the-badge)
