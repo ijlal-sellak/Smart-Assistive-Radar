@@ -1,8 +1,9 @@
 <div align="center">
+
 # 📡 Smart Assistive Radar
 
 ### IoT · Embedded Systems · Real-Time Monitoring · 3D Spatial Audio
-<img width="900" height="440" alt="image" src="https://github.com/user-attachments/assets/7e3bdaa3-9e99-43b9-ac4f-fce2b0361b84" />
+<img width="900" alt="Smart Assistive Radar" src="https://github.com/user-attachments/assets/7e3bdaa3-9e99-43b9-ac4f-fce2b0361b84" />
 
 
 ![ESP32](https://img.shields.io/badge/ESP32-Embedded-00979D?style=for-the-badge)
@@ -162,6 +163,8 @@ Les deux buzzers permettent de signaler la direction des obstacles. La cadence d
 
 <img src="assets/radar.gif" width="75%" alt="Radar Simulation" />
 
+<em>Illustration animée du principe de détection.</em>
+
 </div>
 
 L'interface web propose :
@@ -312,19 +315,7 @@ Les mesures sont générées au format JSON.
 
 ---
 
-## 👥 09 — Répartition du travail
-
-| Membre | Responsabilité | Module |
-|:---:|:---|:---|
-| Membre 1 | Système embarqué et capteurs | Firmware / Wokwi |
-| Membre 2 | Détection et alertes sonores | Detection / Alerts |
-| Membre 3 | Communication IoT et Cloud | MQTT / WiFi |
-| Membre 4 | Interface et visualisation | Dashboard |
-| Membre 5 | Audio 3D, intégration et déploiement | Spatial Audio |
-
----
-
-## 🔀 10 — Organisation Git
+## 🔀 09 — Organisation Git
 
 | Branche | Responsabilité |
 |:---|:---|
@@ -335,7 +326,7 @@ Les mesures sont générées au format JSON.
 | `feature/dashboard` | Interface web |
 | `feature/spatial-audio` | Audio 3D |
 
-Chaque membre développe son module sur une branche dédiée avant son intégration dans la branche principale via une Pull Request.
+Les modules sont développés sur des branches dédiées avant leur intégration dans la branche principale via une Pull Request.
 
 ```mermaid
 flowchart LR
@@ -350,7 +341,7 @@ flowchart LR
 
 ---
 
-## 📅 11 — Planning
+## 📅 10 — Planning
 
 | Phase | Jour 1 | Jour 2 |
 |:---|:---:|:---:|
@@ -363,7 +354,7 @@ flowchart LR
 
 ---
 
-## 📈 12 — État d'avancement
+## 📈 11 — État d'avancement
 
 <div align="center">
 
@@ -393,7 +384,7 @@ flowchart LR
 
 ---
 
-## 🧪 13 — Résultats expérimentaux
+## 🧪 12 — Résultats expérimentaux
 
 Un premier test réalisé dans Wokwi a permis d'obtenir les mesures suivantes :
 
@@ -415,7 +406,7 @@ L'algorithme identifie correctement l'obstacle situé à gauche comme obstacle p
 
 ---
 
-## 🔭 14 — Limites et perspectives
+## 🔭 13 — Limites et perspectives
 
 Le projet constitue une preuve de concept académique.
 
@@ -436,7 +427,7 @@ Les perspectives d'amélioration comprennent :
 
 ---
 
-## 🎓 15 — Contexte académique
+## 🎓 14 — Contexte académique
 
 Projet réalisé dans le cadre d'un travail collaboratif portant sur l'Internet des objets, les systèmes embarqués et les technologies intelligentes d'assistance.
 
@@ -444,7 +435,7 @@ Projet réalisé dans le cadre d'un travail collaboratif portant sur l'Internet 
 
 <div align="center">
 
-<img src="assets/radar.gif" width="45%" />
+
 
 ### Smart Assistive Radar
 
