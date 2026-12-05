@@ -1,20 +1,35 @@
+
 <div align="center">
 
-<img src="assets/banner.svg" alt="Smart Assistive Radar" width="100%" />
+<img src="assets/banner.svg" width="100%" />
 
-# Smart Assistive Radar
+# 📡 Smart Assistive Radar
 
 ### IoT · Embedded Systems · Real-Time Monitoring · 3D Spatial Audio
 
-![ESP32](https://img.shields.io/badge/ESP32-Embedded-00979D?style=flat-square) ![C++](https://img.shields.io/badge/C%2B%2B-Arduino-00599C?style=flat-square) ![MQTT](https://img.shields.io/badge/MQTT-IoT-660066?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-Web-F7DF1E?style=flat-square) ![Wokwi](https://img.shields.io/badge/Wokwi-Simulation-22C55E?style=flat-square)
+![ESP32](https://img.shields.io/badge/ESP32-Embedded-00979D?style=for-the-badge)
+![C++](https://img.shields.io/badge/C++-Arduino-00599C?style=for-the-badge&logo=cplusplus)
+![MQTT](https://img.shields.io/badge/MQTT-IoT-660066?style=for-the-badge&logo=mqtt)
+![JavaScript](https://img.shields.io/badge/JavaScript-Web-F7DF1E?style=for-the-badge&logo=javascript)
+![Wokwi](https://img.shields.io/badge/Wokwi-Simulation-22C55E?style=for-the-badge)
+![GitHub](https://img.shields.io/badge/GitHub-Version_Control-181717?style=for-the-badge&logo=github)
 
-<img src="assets/radar.gif" alt="Illustration animée du radar" width="720" />
+![Status](https://img.shields.io/badge/Status-Prototype_Functional-success?style=flat-square)
+![Integration](https://img.shields.io/badge/Integration-In_Progress-orange?style=flat-square)
 
-*Illustration du principe de détection — simulation visuelle.*
+<br>
+
+<img src="assets/radar.gif" alt="Animated Radar" width="85%" />
+
+<br>
+
+[![Wokwi](https://img.shields.io/badge/Launch-Wokwi_Simulation-22C55E?style=for-the-badge)](https://wokwi.com/projects/482567074880005121)
 
 </div>
 
-## 01 · Présentation du projet
+---
+
+## 📖 01 — Présentation du projet
 
 **Smart Assistive Radar** est un prototype de système intelligent d'assistance à la mobilité, conçu pour détecter les obstacles environnants et informer l'utilisateur de leur proximité et de leur direction à travers des alertes sonores adaptatives.
 
@@ -22,7 +37,9 @@ Le système repose sur un ESP32 associé à trois capteurs ultrasoniques, une co
 
 Le projet est réalisable sans matériel physique grâce à l'environnement de simulation Wokwi : https://wokwi.com/projects/482567074880005121
 
-## 02 · Objectifs
+---
+
+## 🎯 02 — Objectifs
 
 - Détecter les obstacles dans trois directions : gauche, centre et droite.
 - Mesurer les distances en temps réel.
@@ -32,10 +49,14 @@ Le projet est réalisable sans matériel physique grâce à l'environnement de s
 - Visualiser les obstacles sur un radar interactif.
 - Exploiter la spatialisation sonore 3D pour faciliter l'identification de la direction des obstacles.
 
-## 03 · Architecture du système
+---
+
+## 🏗️ 03 — Architecture du système
 
 <div align="center">
-<img src="assets/pipeline.gif" alt="Circulation animée des données dans le système" width="100%" />
+
+<img src="assets/pipeline.gif" alt="Animated IoT Architecture" width="100%" />
+
 </div>
 
 ```mermaid
@@ -51,9 +72,11 @@ flowchart TD
     I --> J[Radar dynamique]
     I --> K[Historique des distances]
     I --> L[Audio spatial 3D]
+
     classDef sensor fill:#123b4a,stroke:#22d3ee,color:#ffffff
     classDef compute fill:#172554,stroke:#60a5fa,color:#ffffff
     classDef output fill:#143b32,stroke:#34d399,color:#ffffff
+
     class A,B,C sensor
     class D,E,H,I compute
     class F,G,J,K,L output
@@ -66,46 +89,82 @@ L'architecture est organisée autour de quatre couches :
 - **Communication IoT :** transmission des données via WiFi et MQTT.
 - **Visualisation :** dashboard web et spatialisation sonore.
 
-## 04 · Technologies utilisées
+---
+
+## 🛠️ 04 — Technologies utilisées
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=arduino,cpp,html,css,js,git,github,vscode,python" />
+
+</div>
+
+<br>
 
 | Composant | Technologie |
-|---|---|
-| Microcontrôleur | ESP32 |
-| Capteurs | HC-SR04 |
-| Actionneurs | Deux buzzers |
-| Simulation | Wokwi |
-| Firmware | C++ / Arduino |
-| Communication | MQTT / WiFi |
-| Bibliothèque MQTT embarquée | PubSubClient |
-| Broker MQTT | HiveMQ |
-| Frontend | HTML, CSS, JavaScript |
-| Visualisation | Canvas API |
-| Communication web | MQTT.js / WebSocket |
-| Audio 3D | Web Audio API / HRTF |
-| Versionnement | Git / GitHub |
+|:---|:---|
+| 🔌 Microcontrôleur | ESP32 |
+| 📡 Capteurs | HC-SR04 |
+| 🔊 Actionneurs | Deux buzzers |
+| 🧪 Simulation | Wokwi |
+| 💻 Firmware | C++ / Arduino |
+| 🌐 Communication | MQTT / WiFi |
+| 📦 Bibliothèque MQTT embarquée | PubSubClient |
+| ☁️ Broker MQTT | HiveMQ |
+| 🖥️ Frontend | HTML, CSS, JavaScript |
+| 📊 Visualisation | Canvas API |
+| 🔄 Communication web | MQTT.js / WebSocket |
+| 🎧 Audio 3D | Web Audio API / HRTF |
+| 🔀 Versionnement | Git / GitHub |
 
-## 05 · Fonctionnalités principales
+---
 
-### Détection multidirectionnelle
+## ⚡ 05 — Fonctionnalités principales
+
+### 📡 Détection multidirectionnelle
 
 Trois capteurs ultrasoniques permettent de mesurer la distance des obstacles situés à gauche, au centre et à droite de l'utilisateur.
 
-<img src="assets/detection.svg" alt="Schéma de détection dans trois directions" width="100%" />
+<div align="center">
 
-### Classification des risques
+<img src="assets/detection.svg" alt="Multidirectional Detection" width="90%" />
+
+</div>
+
+### 🚦 Classification des risques
 
 | Distance | Niveau de risque | Couleur |
-|---|---|---|
+|:---:|:---|:---:|
 | > 200 cm | Zone libre | 🟢 Vert |
 | 100 – 200 cm | Attention | 🟡 Jaune |
 | 50 – 100 cm (exclu) | Avertissement | 🟠 Orange |
 | < 50 cm | Danger | 🔴 Rouge |
 
-### Alertes sonores adaptatives
+```mermaid
+flowchart TD
+    A[Distance mesurée] --> B{Distance}
+    B -->|> 200 cm| C[Zone libre]
+    B -->|100 - 200 cm| D[Attention]
+    B -->|50 - moins de 100 cm| E[Avertissement]
+    B -->|< 50 cm| F[Danger]
+
+    style C fill:#166534,stroke:#22c55e,color:#fff
+    style D fill:#a16207,stroke:#eab308,color:#fff
+    style E fill:#c2410c,stroke:#fb923c,color:#fff
+    style F fill:#991b1b,stroke:#ef4444,color:#fff
+```
+
+### 🔊 Alertes sonores adaptatives
 
 Les deux buzzers permettent de signaler la direction des obstacles. La cadence des alertes augmente lorsque la distance diminue.
 
-### Dashboard interactif
+### 🖥️ Dashboard interactif
+
+<div align="center">
+
+<img src="assets/radar.gif" width="75%" alt="Radar Simulation" />
+
+</div>
 
 L'interface web propose :
 
@@ -117,13 +176,28 @@ L'interface web propose :
 - Une connexion MQTT.
 - Un système d'alertes sonores spatialisées.
 
-### Audio spatial 3D
+### 🎧 Audio spatial 3D
 
 La Web Audio API permet de simuler la provenance spatiale des alertes sonores selon la position des obstacles.
 
 L'utilisation d'un casque audio est recommandée pour la démonstration.
 
-## 06 · Structure du repository
+```mermaid
+flowchart LR
+    A[Obstacle gauche] --> D[Web Audio API]
+    B[Obstacle centre] --> D
+    C[Obstacle droite] --> D
+    D --> E[Spatialisation HRTF]
+    E --> F[Casque audio]
+
+    style D fill:#172554,stroke:#60a5fa,color:#fff
+    style E fill:#581c87,stroke:#c084fc,color:#fff
+    style F fill:#143b32,stroke:#34d399,color:#fff
+```
+
+---
+
+## 📂 06 — Structure du repository
 
 ```text
 Smart-Assistive-Radar/
@@ -153,7 +227,9 @@ Smart-Assistive-Radar/
 └── README.md
 ```
 
-## 07 · Installation et exécution
+---
+
+## 🚀 07 — Installation et exécution
 
 ### Prérequis
 
@@ -212,7 +288,9 @@ Pour connecter le dashboard :
 4. Cliquer sur « Connexion MQTT ».
 5. Modifier les distances dans Wokwi et vérifier leur réception.
 
-## 08 · Format des données
+---
+
+## 📦 08 — Format des données
 
 Les mesures sont générées au format JSON.
 
@@ -227,27 +305,31 @@ Les mesures sont générées au format JSON.
 ```
 
 | Champ | Description |
-|---|---|
+|:---|:---|
 | `g` | Distance à gauche en cm |
 | `c` | Distance au centre en cm |
 | `d` | Distance à droite en cm |
 | `alerte` | Direction de l'obstacle prioritaire |
 | `niveau` | Niveau de danger détecté |
 
-## 09 · Répartition du travail
+---
+
+## 👥 09 — Répartition du travail
 
 | Membre | Responsabilité | Module |
-|---|---|---|
+|:---:|:---|:---|
 | Membre 1 | Système embarqué et capteurs | Firmware / Wokwi |
 | Membre 2 | Détection et alertes sonores | Detection / Alerts |
 | Membre 3 | Communication IoT et Cloud | MQTT / WiFi |
 | Membre 4 | Interface et visualisation | Dashboard |
 | Membre 5 | Audio 3D, intégration et déploiement | Spatial Audio |
 
-## 10 · Organisation Git
+---
+
+## 🔀 10 — Organisation Git
 
 | Branche | Responsabilité |
-|---|---|
+|:---|:---|
 | `main` | Version principale |
 | `feature/embedded-sensors` | Capteurs et simulation |
 | `feature/obstacle-detection` | Détection et alertes |
@@ -257,10 +339,23 @@ Les mesures sont générées au format JSON.
 
 Chaque membre développe son module sur une branche dédiée avant son intégration dans la branche principale via une Pull Request.
 
-## 11 · Planning
+```mermaid
+flowchart LR
+    A[Embedded Sensors] --> M[main]
+    B[Obstacle Detection] --> M
+    C[MQTT Cloud] --> M
+    D[Dashboard] --> M
+    E[Spatial Audio] --> M
+
+    style M fill:#166534,stroke:#22c55e,color:#fff
+```
+
+---
+
+## 📅 11 — Planning
 
 | Phase | Jour 1 | Jour 2 |
-|---|---|---|
+|:---|:---:|:---:|
 | Système embarqué | Développement | Validation |
 | Détection et alertes | Implémentation | Tests |
 | Communication MQTT | Configuration | Intégration |
@@ -268,7 +363,15 @@ Chaque membre développe son module sur une branche dédiée avant son intégrat
 | Audio 3D | Implémentation | Intégration |
 | Documentation | Architecture | Finalisation |
 
-## 12 · État d'avancement
+---
+
+## 📈 12 — État d'avancement
+
+<div align="center">
+
+![Progress](https://img.shields.io/badge/Progress-10%2F16_Tasks-22c55e?style=for-the-badge)
+
+</div>
 
 - [x] Architecture du projet
 - [x] Développement du firmware
@@ -287,21 +390,34 @@ Chaque membre développe son module sur une branche dédiée avant son intégrat
 - [ ] Déploiement du dashboard
 - [ ] Finalisation du rapport technique
 
-**Statut global : prototype fonctionnel — intégration et validation en cours.**
+> [!NOTE]
+> **Statut global : prototype fonctionnel — intégration et validation en cours.**
 
-## 13 · Résultats expérimentaux
+---
+
+## 🧪 13 — Résultats expérimentaux
 
 Un premier test réalisé dans Wokwi a permis d'obtenir les mesures suivantes :
 
 | Capteur | Distance | Niveau |
-|---|---|---|
+|:---:|:---:|:---:|
 | Gauche | 25.2 cm | 🔴 Danger |
 | Centre | 151.3 cm | 🟡 Attention |
 | Droite | 355.0 cm | 🟢 Zone libre |
 
+```mermaid
+xychart-beta
+    title "Distances mesurées par les capteurs"
+    x-axis ["Gauche", "Centre", "Droite"]
+    y-axis "Distance (cm)" 0 --> 400
+    bar [25.2, 151.3, 355.0]
+```
+
 L'algorithme identifie correctement l'obstacle situé à gauche comme obstacle prioritaire.
 
-## 14 · Limites et perspectives
+---
+
+## 🔭 14 — Limites et perspectives
 
 Le projet constitue une preuve de concept académique.
 
@@ -320,7 +436,9 @@ Les perspectives d'amélioration comprennent :
 > [!WARNING]
 > Le prototype n'est pas un dispositif d'assistance certifié et ne doit pas être utilisé comme unique moyen de détection des dangers en situation réelle.
 
-## 15 · Contexte académique
+---
+
+## 🎓 15 — Contexte académique
 
 Projet réalisé dans le cadre d'un travail collaboratif portant sur l'Internet des objets, les systèmes embarqués et les technologies intelligentes d'assistance.
 
@@ -328,6 +446,16 @@ Projet réalisé dans le cadre d'un travail collaboratif portant sur l'Internet 
 
 <div align="center">
 
-**Smart Assistive Radar — Intelligent obstacle detection for safer mobility.**
+<img src="assets/radar.gif" width="45%" />
+
+### Smart Assistive Radar
+
+**Intelligent obstacle detection for safer mobility.**
+
+![IoT](https://img.shields.io/badge/Internet_of_Things-0f172a?style=for-the-badge)
+![Embedded](https://img.shields.io/badge/Embedded_Systems-0f172a?style=for-the-badge)
+![Innovation](https://img.shields.io/badge/Assistive_Technology-0f172a?style=for-the-badge)
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:0891b2,100:22d3ee&height=120&section=footer" width="100%" />
 
 </div>
