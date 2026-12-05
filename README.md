@@ -1,11 +1,12 @@
 
 <div align="center">
-
 <img src="assets/banner.svg" width="100%" />
 
 # 📡 Smart Assistive Radar
 
 ### IoT · Embedded Systems · Real-Time Monitoring · 3D Spatial Audio
+<img width="1000" height="560" alt="image" src="https://github.com/user-attachments/assets/6680ed26-3de3-4292-942f-9280f07e6627" />
+
 
 ![ESP32](https://img.shields.io/badge/ESP32-Embedded-00979D?style=for-the-badge)
 ![C++](https://img.shields.io/badge/C++-Arduino-00599C?style=for-the-badge&logo=cplusplus)
