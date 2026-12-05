@@ -4,7 +4,8 @@
 #include "mqtt_client.h"
 
 float distances[3] = {-1, -1, -1};
-unsigned long last = 0;
+int badCount[3] = {0, 0, 0};  // lectures incohérentes consécutives par secteur
+unsigned long last = 0, seq = 0;
 
 void setup() {
   Serial.begin(115200);
@@ -12,8 +13,6 @@ void setup() {
   initSensors();
   initAlerts();
   initNetwork();
-
-  Serial.println("Systeme Smart Assistive Radar demarre");
 }
 
 void loop() {
@@ -22,9 +21,10 @@ void loop() {
   if (millis() - last >= 500) {
     last = millis();
 
-    // Mesurer les distances
+    // Mesurer les distances (-1 = pas d'écho, -2 = lecture incohérente)
     for (int i = 0; i < 3; i++) {
       distances[i] = measure(i);
+      badCount[i] = distances[i] == -2 ? badCount[i] + 1 : 0;
       delay(30);
     }
 
@@ -37,49 +37,44 @@ void loop() {
 
     float x = k < 0 ? -1 : distances[k];
 
-    // Construire le message JSON
-    char msg[220];
+    // Capteurs en défaut : 3 lectures incohérentes de suite (ex. "g+d")
+    const char letters[] = "gcd";
+    char defaut[8];
+    int n = 0;
+    for (int i = 0; i < 3; i++) {
+      if (badCount[i] >= 3) {
+        if (n) defaut[n++] = '+';
+        defaut[n++] = letters[i];
+      }
+    }
+    if (n) defaut[n] = 0; else strcpy(defaut, "aucun");
+
+    // Construire le message JSON (les champs g, c, d, alerte, niveau sont inchangés)
+    char msg[256];
 
     snprintf(
       msg,
       sizeof(msg),
       "{\"g\":%.1f,\"c\":%.1f,\"d\":%.1f,"
-      "\"alerte\":\"%s\",\"niveau\":\"%s\"}",
-      distances[0],
-      distances[1],
-      distances[2],
-      k < 0 || x > 200 ? "aucune" : names[k],
-      level(x)
+      "\"alerte\":\"%s\",\"niveau\":\"%s\","
+      "\"mode\":\"%s\",\"defaut\":\"%s\",\"seq\":%lu,\"t\":%lu}",
+      distances[0] < 0 ? -1.0f : distances[0],
+      distances[1] < 0 ? -1.0f : distances[1],
+      distances[2] < 0 ? -1.0f : distances[2],
+      k < 0 || x > cfg.range ? "aucune" : names[k],
+      level(x),
+      cfg.silent ? "silencieux" : "normal",
+      defaut,
+      seq++,
+      millis()
     );
 
     Serial.println(msg);
 
-    // Diagnostic WiFi
-    Serial.print("WiFi status : ");
-    Serial.println(WiFi.status());
-
-    // Diagnostic MQTT
-    Serial.print("MQTT state : ");
-    Serial.println(mqtt.state());
-
-    // Publier les donnees MQTT
+    // Publier les données MQTT (sans réseau : les alertes locales continuent)
     if (mqtt.connected()) {
-
-      bool sent = mqtt.publish(TOPIC, msg);
-
-      if (sent) {
-        Serial.println("MQTT : message envoye");
-        Serial.print("Topic : ");
-        Serial.println(TOPIC);
-      } else {
-        Serial.println("MQTT : echec publication");
-      }
-
-    } else {
-      Serial.println("MQTT : non connecte");
+      mqtt.publish(TOPIC, msg);
     }
-
-    Serial.println("---------------------------");
   }
 
   // Actualiser les alertes sonores
