@@ -3,151 +3,48 @@
   "author": "Team Radar",
   "editor": "wokwi",
   "parts": [
-    {
-      "type": "board-esp32-devkit-c-v4",
-      "id": "esp",
-      "top": 0,
-      "left": 0,
-      "attrs": {}
-    },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
     {
       "type": "wokwi-hc-sr04",
       "id": "s0",
-      "top": -150,
-      "left": -160,
-      "attrs": {
-        "distance": "150"
-      }
+      "top": -152.1,
+      "left": -157.7,
+      "attrs": { "distance": "25" }
     },
     {
       "type": "wokwi-hc-sr04",
       "id": "s1",
-      "top": -150,
-      "left": 0,
-      "attrs": {
-        "distance": "150"
-      }
+      "top": -152.1,
+      "left": -4.1,
+      "attrs": { "distance": "150" }
     },
     {
       "type": "wokwi-hc-sr04",
       "id": "s2",
-      "top": -150,
-      "left": 160,
-      "attrs": {
-        "distance": "150"
-      }
+      "top": -152.1,
+      "left": 149.5,
+      "attrs": { "distance": "300" }
     },
-    {
-      "type": "wokwi-buzzer",
-      "id": "b0",
-      "top": 200,
-      "left": 0,
-      "attrs": {}
-    },
-    {
-      "type": "wokwi-buzzer",
-      "id": "b1",
-      "top": 200,
-      "left": 120,
-      "attrs": {}
-    }
+    { "type": "wokwi-buzzer", "id": "b0", "top": 200, "left": 0, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "b1", "top": 200, "left": 120, "attrs": {} }
   ],
   "connections": [
-    [
-      "s0:VCC",
-      "esp:5V",
-      "red",
-      []
-    ],
-    [
-      "s0:GND",
-      "esp:GND.1",
-      "black",
-      []
-    ],
-    [
-      "s0:TRIG",
-      "esp:13",
-      "green",
-      []
-    ],
-    [
-      "s0:ECHO",
-      "esp:14",
-      "blue",
-      []
-    ],
-    [
-      "s1:VCC",
-      "esp:5V",
-      "red",
-      []
-    ],
-    [
-      "s1:GND",
-      "esp:GND.1",
-      "black",
-      []
-    ],
-    [
-      "s1:TRIG",
-      "esp:26",
-      "green",
-      []
-    ],
-    [
-      "s1:ECHO",
-      "esp:27",
-      "blue",
-      []
-    ],
-    [
-      "s2:VCC",
-      "esp:5V",
-      "red",
-      []
-    ],
-    [
-      "s2:GND",
-      "esp:GND.1",
-      "black",
-      []
-    ],
-    [
-      "s2:TRIG",
-      "esp:32",
-      "green",
-      []
-    ],
-    [
-      "s2:ECHO",
-      "esp:33",
-      "blue",
-      []
-    ],
-    [
-      "b0:1",
-      "esp:GND.1",
-      "black",
-      []
-    ],
-    [
-      "b0:2",
-      "esp:18",
-      "orange",
-      []
-    ],
-    [
-      "b1:1",
-      "esp:GND.1",
-      "black",
-      []
-    ],
-    [
-      "b1:2",
-      "esp:19",
-      "orange",
-      []
-    ]
-  ]
+    [ "s0:VCC", "esp:5V", "red", [] ],
+    [ "s0:GND", "esp:GND.1", "black", [] ],
+    [ "s0:TRIG", "esp:13", "green", [] ],
+    [ "s0:ECHO", "esp:14", "blue", [] ],
+    [ "s1:VCC", "esp:5V", "red", [] ],
+    [ "s1:GND", "esp:GND.1", "black", [] ],
+    [ "s1:TRIG", "esp:26", "green", [] ],
+    [ "s1:ECHO", "esp:27", "blue", [] ],
+    [ "s2:VCC", "esp:5V", "red", [] ],
+    [ "s2:GND", "esp:GND.1", "black", [] ],
+    [ "s2:TRIG", "esp:32", "green", [] ],
+    [ "s2:ECHO", "esp:33", "blue", [] ],
+    [ "b0:1", "esp:GND.1", "black", [] ],
+    [ "b0:2", "esp:18", "orange", [] ],
+    [ "b1:1", "esp:GND.1", "black", [] ],
+    [ "b1:2", "esp:19", "orange", [] ]
+  ],
+  "dependencies": {}
 }
